@@ -14,17 +14,24 @@ END heldButtons_tb;
 
 ARCHITECTURE Behaviour of heldButtons_tb is
 COMPONENT plrStates IS
-PORT (e : in std_logic_vector(2 downto 0);
+PORT (clock : in std_logic;
+		e : in std_logic_vector(2 downto 0);
 		nextState : in std_logic;
 		BCDIn : in std_logic_vector(3 downto 0);
 		hardReset : in std_logic;
 		softReset : in std_logic;
 		LED : out std_logic_vector(7 downto 0);
 		running : out std_logic;
-		currPLr : out std_logic_vector(1 downto 0);
+		currPLr : out std_logic_vector(3 downto 0);
 		plr1 : out std_logic_vector(3 downto 0);
 		plr2 : out std_logic_vector(3 downto 0));
 
+END COMPONENT;
+
+COMPONENT getKeyPress is
+PORT (clk : in std_logic;
+		key : in std_logic;
+		keyPress : out std_logic);
 END COMPONENT;
 
 	--for clock generation
@@ -33,17 +40,19 @@ END COMPONENT;
 
 	--DUT signals required
 	signal tb_key : std_logic := '1';
+	signal tb_keyOut : std_logic := '1';
 	SIGNAL tb_clock : std_logic := '1'; --DUT's clock input. Assign the clock a starting value for Modelsim
 	signal tb_led : std_logic_vector(7 downto 0) := "00000000";
-	signal tb_currPlr : std_logic_vector(1 downto 0) := "01";
+	signal tb_currPlr : std_logic_vector(3 downto 0) := "0001";
 	signal tb_running : std_logic := '0';
 	signal tb_plr1, tb_plr2 : std_logic_vector(3 downto 0) := "1111";
 	
 	
 	BEGIN
 	
+		u1: getKeyPress PORT MAP(tb_clock, tb_key, tb_keyOut);
 		DUT : plrStates
-		PORT MAP("100", tb_key, "1001", '0', '0', tb_led, tb_running, tb_currPlr, tb_plr1, tb_plr2);
+		PORT MAP(tb_clock, "100", tb_keyOut, "1001", '0', '0', tb_led, tb_running, tb_currPlr, tb_plr1, tb_plr2);
 
 		--Simple assignment statement that inverts the clock ever clk_period/2 to create 
 		--a constant clock signal for our simulations
