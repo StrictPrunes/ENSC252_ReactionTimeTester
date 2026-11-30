@@ -12,6 +12,7 @@ Use ieee.numeric_std.all;
 ENTITY Count4 IS
 PORT (d : in std_logic_vector(3 downto 0);
 		e : in std_logic;
+		clk_e : in std_logic;
 		l : in std_logic;
 		clock : in std_logic;
 		q : out std_logic_vector(3 downto 0));
@@ -19,22 +20,21 @@ PORT (d : in std_logic_vector(3 downto 0);
 END Count4;
 
 ARCHITECTURE logicFunc OF Count4 IS
-signal tempQ : std_logic_vector(3 downto 0) := "0000";
+signal tempQ : unsigned(3 downto 0) := "0000";
 BEGIN
 
 process (clock, l)
 begin
-if (l = '1' AND rising_edge(clock)) then
- tempQ <= d;
-elsif (l = '0' AND rising_edge(clock)) then
- tempQ(0) <= tempQ(0) XOR e;
- tempQ(1) <= tempQ(1) XOR (tempQ(0) AND e);
- tempQ(2) <= tempQ(2) XOR (tempQ(0) AND e AND tempQ(1));
- tempQ(3) <= tempQ(3) XOR (tempQ(0) AND e AND tempQ(1) AND tempQ(2));
-end if;
+	if rising_edge(clock) then
+		if l = '1' then
+			tempQ <= unsigned(d);
+		elsif e = '1' AND clk_e = '1' then
+			tempQ <= tempQ + 1;
+		end if;
+	end if;
 
 end process;
 
-q <= tempQ;
+q <= std_logic_vector(tempQ);
 
 END logicFunc;

@@ -17,22 +17,25 @@ PORT (e : in std_logic;
 END getRandNum;
 
 ARCHITECTURE logicFunc OF getRandNum IS
-		signal temp : unsigned(3 downto 0) := "0000";
+COMPONENT BCDCount IS
+PORT (e0 : in std_logic;
+		clear : in std_logic;
+		clk_e : in std_logic;
+		clock : in std_logic;
+		BCD0 : out std_logic_vector(3 downto 0));
+
+END COMPONENT;
+		signal temp : std_logic_vector(3 downto 0) := "0000";
 BEGIN
 
-process(e, clock, temp)
+process(e, clock)
 begin
-	if rising_edge(clock) AND temp = "1001" then
-		temp <= "0000";
-	elsif rising_edge(clock) then
-		temp <= temp +1;
-	end if;
-	
-	if e = '1' then
-		rand <= std_logic_vector(temp);
+	if rising_edge(clock) and e = '1' then
+		rand <= temp;
 	end if;
 end process;
 
+u1: BCDCount PORT MAP('1', '0', '1', clock, temp);
 
 
 END logicFunc;

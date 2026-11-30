@@ -14,10 +14,11 @@ END speedGen_tb;
 
 ARCHITECTURE Behaviour of speedGen_tb is
 COMPONENT getSpeed IS --the components we would like to test
-	PORT (       e : in std_logic;
-		        ins : in std_logic_vector(2 downto 0);
-      mkSelection : in std_logic;
-		          f : out std_logic_vector(1 downto 0) := "01");
+PORT (clock : in std_logic;
+		e : in std_logic;
+		ins : in std_logic_vector(2 downto 0);
+		mkSelection : in std_logic;
+		f : out std_logic_vector(1 downto 0) := "01");
 	END COMPONENT;
 
 COMPONENT PreScale IS
@@ -35,15 +36,15 @@ COMPONENT PreScale IS
 	SIGNAL tb_e : std_logic := '1';
 	SIGNAL tb_ins : std_logic_vector(2 downto 0) := "001"; -- speed code
 	SIGNAL tb_mk : std_logic := '0'; -- move speed code to 2 bit selection
-	SIGNAL tb_f : std_logic_vector(1 downto 0); --speed selection to 2 bit code
-	SIGNAL tb_speed : std_logic; --PreScale output for speed
+	SIGNAL tb_speed : std_logic_vector(1 downto 0); --speed selection to 2 bit code
+	SIGNAL tb_f : std_logic; --PreScale output for speed
 	
 	BEGIN
 	
-		DUT : getSpeed PORT MAP(tb_e,tb_ins , tb_mk, tb_f);
-		DUT_E : PreScale PORT MAP(tb_clock, tb_f, tb_speed);
+		DUT : getSpeed PORT MAP(tb_clock, tb_e, tb_ins, tb_mk, tb_speed);
+		DUT_E : PreScale PORT MAP(tb_clock, tb_speed, tb_f);
 
-		tb_clock <= NOT tb_clock after clk_period;
+		tb_clock <= NOT tb_clock after clk_period / 2;
 
 	process(tb_ins)
 		begin

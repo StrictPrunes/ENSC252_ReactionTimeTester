@@ -26,18 +26,20 @@ PORT (clock : in std_logic;
 END COMPONENT;
 
 COMPONENT getSpeed IS
-PORT (e : in std_logic;
+PORT (clock : in std_logic;
+		e : in std_logic;
 		ins : in std_logic_vector(2 downto 0);
 		mkSelection : in std_logic;
 		f : out std_logic_vector(1 downto 0) := "01");
 
 END COMPONENT;
 
-COMPONENT reactionStart IS
-PORT (e : in std_logic;
+COMPONENT BCDCount IS
+PORT (e0 : in std_logic;
+		clear : in std_logic;
+		clk_e : in std_logic;
 		clock : in std_logic;
-		running : in std_logic;
-		plrOut : out std_logic_vector(3 downto 0));
+		BCD0 : out std_logic_vector(3 downto 0));
 
 END COMPONENT;
 
@@ -47,14 +49,15 @@ Port ( D : in std_logic_vector( 3 downto 0 );
 END COMPONENT;
 
 COMPONENT plrStates IS
-PORT (e : in std_logic_vector(2 downto 0);
+PORT (clock : in std_logic;
+		e : in std_logic_vector(2 downto 0);
 		nextState : in std_logic;
 		BCDIn : in std_logic_vector(3 downto 0);
 		hardReset : in std_logic;
 		softReset : in std_logic;
 		LED : out std_logic_vector(7 downto 0);
 		running : out std_logic;
-		currPLr : out std_logic_vector(1 downto 0);
+		currPLr : out std_logic_vector(3 downto 0);
 		plr1 : out std_logic_vector(3 downto 0);
 		plr2 : out std_logic_vector(3 downto 0));
 
@@ -73,25 +76,31 @@ COMPONENT getRandNum IS
 PORT (e : in std_logic;
 		clock : in std_logic;
 		rand : out std_logic_vector(3 downto 0));
-
 END COMPONENT;
 
-signal clk, enable, startTest: std_logic := '0';
-signal currentPlr : std_logic_vector(1 downto 0) := "00";
+COMPONENT getKeyPress is
+PORT (clk : in std_logic;
+		key : in std_logic;
+		keyPress : out std_logic);
+END COMPONENT;
+
+signal clkE, enable, startTest: std_logic := '0';
+signal currentPlr : std_logic_vector(3 downto 0) := "1111";
 signal speed : std_logic_vector(1 downto 0) := "00";
 signal tempPlrOut, plrOut1, plrOut2, randNum, win: std_logic_vector(3 downto 0) := "0000";
 signal state : std_logic_vector(7 downto 0);
+signal keyPrev, keyCurrent, tempKey, keyPress: std_logic;
 
 BEGIN
 
-
-u6: getRandNum PORT MAP(state(0) OR SW(1), CLOCK_50, randNum);
-u1: getSpeed PORT MAP(state(0), SW(9 downto 7), KEY(0), speed); --left 3 switches to select speed, left most key to save selection
-u2: PreScale PORT MAP(CLOCK_50, speed, clk);
-u3: plrStates PORT MAP(SW(9 downto 7), KEY(0), tempPlrOut, SW(1), SW(0), state, startTest, currentPlr, plrOut1, plrOut2); 
---KEY(0) proceeds to next state, SW(2) hard reset, SW(1) soft reset, current state displayed on leds
-u4: reactionStart PORT MAP(enable, clk, startTest, tempPlrOut);
-u5: findWin PORT MAP(state(7), randNum, plrOut1, plrOut2, win);
+u1: getKeyPress PORT MAP(CLOCK_50, KEY(0), keyPress);
+u2: getRandNum PORT MAP(state(0) OR SW(1), CLOCK_50, randNum);
+u3: getSpeed PORT MAP(CLOCK_50, state(0), SW(9 downto 7), keyPress, speed); --left 3 switches to select speed, key(0) to save selection
+u4: PreScale PORT MAP(CLOCK_50, speed, clkE);
+u5: plrStates PORT MAP(CLOCK_50, SW(9 downto 7), keyPress, tempPlrOut, SW(1), SW(0), state, startTest, currentPlr, plrOut1, plrOut2); 
+--KEY(0) proceeds to next state, SW(1) hard reset, SW(0) soft reset, current state displayed on leds
+u6: BCDCount PORT MAP(startTest, not startTest, clkE, CLOCK_50, tempPlrOut);
+u7: findWin PORT MAP(state(7), randNum, plrOut1, plrOut2, win);
 
 LEDR(7 downto 0) <= state;
 LEDR(9 downto 8) <= speed;
@@ -101,6 +110,6 @@ mapHex1: SegDecoder PORT MAP(randNum, HEX1); --goal
 mapHex3: SegDecoder PORT MAP(plrOut1, HEX3); --plr1 stopped num
 mapHex2: SegDecoder PORT MAP(plrOut2, HEX2); --plr2 stopped num
 mapHex4: SegDecoder PORT MAP(win, HEX4); --winning plr
-mapHex5: SegDecoder PORT MAP("00" & currentPlr, HEX5); --current plr
+mapHex5: SegDecoder PORT MAP(currentPlr, HEX5); --current plr
 
 END logicFunc;

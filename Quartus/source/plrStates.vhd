@@ -10,14 +10,15 @@ use ieee.std_logic_1164.all;
 Use ieee.numeric_std.all;
 
 ENTITY plrStates IS
-PORT (e : in std_logic_vector(2 downto 0);
+PORT (clock : in std_logic;
+		e : in std_logic_vector(2 downto 0);
 		nextState : in std_logic;
 		BCDIn : in std_logic_vector(3 downto 0);
 		hardReset : in std_logic;
 		softReset : in std_logic;
 		LED : out std_logic_vector(7 downto 0);
 		running : out std_logic;
-		currPLr : out std_logic_vector(1 downto 0);
+		currPLr : out std_logic_vector(3 downto 0);
 		plr1 : out std_logic_vector(3 downto 0);
 		plr2 : out std_logic_vector(3 downto 0));
 
@@ -30,22 +31,23 @@ SIGNAL y : State_type ;
 
 BEGIN
 
-PROCESS (hardReset,softReset, nextState)
+PROCESS (hardReset, nextState, clock)
 BEGIN
 	IF hardReset = '1' THEN
 		y <= S0;
-		currPlr <= "01";
+		currPlr <= "0001";
 		plr1 <= "1111";
 		plr2 <= "1111";
 		running <= '0';
 		LED(7 downto 1) <= "0000000";
 		LED(0) <= '1';
-	ELSIF rising_edge(nextState)then
+	ELSIF rising_edge(clock) and nextState = '1' then
+
 		CASE y IS
 			WHEN S0 =>
 				if (e = "001" OR e = "010" OR e = "100") then
 					y <= S1;
-					currPlr <= "01";
+					currPlr <= "0001";
 					plr1 <= "1111";
 					plr2 <= "1111";
 					running <= '0';
@@ -57,7 +59,7 @@ BEGIN
 				end if;
 			WHEN S1 =>
 				y <= S2;
-				currPlr <= "01";
+				currPlr <= "0001";
 				running <= '1';
 				LED(1) <= '0';
 				LED(2) <= '1';
@@ -65,14 +67,14 @@ BEGIN
 			WHEN S2 =>
 				if softReset = '1' then
 					y <= S1;
-					currPlr <= "01";
+					currPlr <= "0001";
 					plr1 <= "1111";
 					running <= '0';
 					LED(7 downto 2) <= "000000";
 					LED(1) <= '1';
 				else
 					y <= S3;
-					currPlr <= "01";
+					currPlr <= "0001";
 					plr1 <= BCDIn;
 					running <= '0';
 					LED(2 downto 0) <= "000";
@@ -82,14 +84,14 @@ BEGIN
 			WHEN S3 =>
 				if softReset = '1' then
 					y <= S1;
-					currPlr <= "01";
+					currPlr <= "0001";
 					plr1 <= "1111";
 					running <= '0';
 					LED(7 downto 2) <= "000000";
 					LED(1) <= '1';
 				else
 					y <= S4;
-					currPlr <= "10";
+					currPlr <= "0010";
 					running <= '0';
 					LED(3 downto 0) <= "0000";
 					LED(4) <= '1';
@@ -97,7 +99,7 @@ BEGIN
 			WHEN S4 =>
 			
 					y <= S5;
-					currPlr <= "10";
+					currPlr <= "0010";
 					running <= '1';
 					LED(4 downto 0) <= "00000";
 					LED(5) <= '1';
@@ -106,7 +108,7 @@ BEGIN
 			WHEN S5 =>
 				if softReset = '1' then
 					y <= S4;
-					currPlr <= "10";
+					currPlr <= "0010";
 					plr2 <= "1111";
 					running <= '0';
 					LED(3 downto 0) <= "0000";
@@ -114,7 +116,7 @@ BEGIN
 					LED(7 downto 5) <= "000";
 				else
 					y <= S6;
-					currPlr <= "10";
+					currPlr <= "0010";
 					plr2 <= BCDIn;
 					running <= '0';
 					LED(5 downto 0) <= "000000";
@@ -123,7 +125,7 @@ BEGIN
 			WHEN S6 =>
 				if softReset = '1' then
 					y <= S4;
-					currPlr <= "10";
+					currPlr <= "0010";
 					plr2 <= "1111";
 					running <= '0';
 					LED(3 downto 0) <= "0000";
@@ -131,7 +133,7 @@ BEGIN
 					LED(7 downto 5) <= "000";
 				else
 					y <= S7;
-					currPlr <= "10";
+					currPlr <= "1111";
 					
 					running <= '0';
 					LED(6 downto 0) <= "0000000";
@@ -139,7 +141,7 @@ BEGIN
 				end if;
 			WHEN S7 =>
 				y <= S0;
-				currPlr <= "01";
+				currPlr <= "0001";
 				plr1 <= "1111";
 				plr2 <= "1111";
 				running <= '0';

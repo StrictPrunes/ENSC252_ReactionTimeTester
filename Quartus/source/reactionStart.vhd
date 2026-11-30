@@ -12,7 +12,6 @@ Use ieee.numeric_std.all;
 ENTITY reactionStart IS
 PORT (e : in std_logic;
 		clock : in std_logic;
-		running : in std_logic;
 		plrOut : out std_logic_vector(3 downto 0));
 
 END reactionStart;
@@ -31,7 +30,7 @@ END COMPONENT;
 BEGIN
 
 
-u2: BCDCount PORT MAP(running, not running, clock, tempBCD);
+u2: BCDCount PORT MAP(e, not e, clock, tempBCD);
 plrOut <= tempBCD;
 
 

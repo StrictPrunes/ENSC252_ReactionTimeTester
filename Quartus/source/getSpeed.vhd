@@ -10,7 +10,8 @@ use ieee.std_logic_1164.all;
 Use ieee.numeric_std.all;
 
 ENTITY getSpeed IS
-PORT (e : in std_logic;
+PORT (clock : in std_logic;
+		e : in std_logic;
 		ins : in std_logic_vector(2 downto 0);
 		mkSelection : in std_logic;
 		f : out std_logic_vector(1 downto 0) := "01");
@@ -21,18 +22,21 @@ ARCHITECTURE logicFunc OF getSpeed IS
 	 
 BEGIN
 
-process (mkSelection, e, ins)
+process (clock)
 begin
-if (rising_edge(mkSelection) AND e = '1') then
+if rising_edge(clock) then
+if (e = '1' AND mkSelection = '1') then
 	if ins = "001" then
 		f <= "01";
 	elsif ins = "010" then
 		f <= "10";
 	elsif ins = "100" then
 		f <= "11";
+	else
+		f <= "00";
 	end if;
 end if;
-
+end if;
 end process;
 
 
