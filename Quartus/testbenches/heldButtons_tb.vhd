@@ -42,7 +42,7 @@ END COMPONENT;
 	signal tb_key : std_logic := '1';
 	signal tb_keyOut : std_logic := '1';
 	SIGNAL tb_clock : std_logic := '1'; --DUT's clock input. Assign the clock a starting value for Modelsim
-	signal tb_led : std_logic_vector(7 downto 0) := "00000000";
+	signal tb_led : std_logic_vector(7 downto 0) := "00000001";
 	signal tb_currPlr : std_logic_vector(3 downto 0) := "0001";
 	signal tb_running : std_logic := '0';
 	signal tb_plr1, tb_plr2 : std_logic_vector(3 downto 0) := "1111";
@@ -57,7 +57,10 @@ END COMPONENT;
 		--Simple assignment statement that inverts the clock ever clk_period/2 to create 
 		--a constant clock signal for our simulations
 		tb_clock <= NOT tb_clock after clk_period / 2;
-		tb_key <= NOT tb_key after clk_period * 10000000;
+		process
+		begin
+		tb_key <= '0' ; wait for 0.03 sec;
+		tb_key <= '1' ; wait for 0.03 sec;
 		
-
+	end process;
 END Behaviour;
