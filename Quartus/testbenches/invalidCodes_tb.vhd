@@ -1,7 +1,7 @@
--- File: BCDCount.vhd
+-- File: invalidCodes_tb.vhd
 -- Group: 36
 -- Authors: Gabriel Dryer; Jeromey Gong; Joshua Po
--- Purpose: Binary Coded Decimal counter; Instantiates Count4.vhd
+-- Purpose: tests for invalid speed codes
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
 -- Adapted material: None

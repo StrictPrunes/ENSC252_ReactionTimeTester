@@ -1,7 +1,7 @@
--- File: BCDCount.vhd
+-- File: bothResets_tb.vhd
 -- Group: 36
 -- Authors: Gabriel Dryer; Jeromey Gong; Joshua Po
--- Purpose: Binary Coded Decimal counter; Instantiates Count4.vhd
+-- Purpose: tests for both resets at the same time
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
 -- Adapted material: None

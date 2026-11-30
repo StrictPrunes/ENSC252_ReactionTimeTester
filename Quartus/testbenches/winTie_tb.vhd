@@ -22,11 +22,12 @@ COMPONENT findWin IS --the component we would like to test
 		    win : out std_logic_vector(3 downto 0));
 	END COMPONENT;
 
-COMPONENT reactionStart IS
-PORT (e : in std_logic;
+COMPONENT BCDCount IS
+PORT (e0 : in std_logic;
+		clear : in std_logic;
+		clk_e : in std_logic;
 		clock : in std_logic;
-		running : in std_logic;
-		plrOut : out std_logic_vector(3 downto 0));
+		BCD0 : out std_logic_vector(3 downto 0));
 
 END COMPONENT;
 	--for clock generation
@@ -35,7 +36,7 @@ END COMPONENT;
 	
 	--DUT signals required
 	SIGNAL tb_e : std_logic := '1';
-	SIGNAL tb_clock : std_logic := '1'; --DUT's clock input. Assign the clock a starting value for Modelsim
+	SIGNAL tb_clock, tb_clk_e : std_logic := '1'; --DUT's clock input. Assign the clock a starting value for Modelsim
 	SIGNAL tb_goal : std_logic_vector(3 downto 0) := "0001";
 	SIGNAL tb_p1 : std_logic_vector(3 downto 0) := "0000";
 	SIGNAL tb_p2 : std_logic_vector(3 downto 0) := "0000";
@@ -47,7 +48,7 @@ END COMPONENT;
 	BEGIN
 	
 		DUT : findWin PORT MAP(tb_e, tb_goal, tb_p1, tb_p2, tb_win);
-		DUT_1 : reactionStart PORT Map(tb_e, tb_clock, '1', tb_tempOut);
+		DUT_1 : BCDCount PORT Map(tb_e, '0', tb_clk_e, tb_clock, tb_tempOut);
 		
 		tb_clock <= NOT tb_clock after clk_period / 2;
 		
@@ -73,5 +74,14 @@ END COMPONENT;
 						count2 <= count2 + 1;
 				  end if;
 			 end if;
+		end process;
+		
+		process(tb_clk_e)
+		begin
+			if tb_clk_e = '1' then
+				tb_clk_e <= '0';
+			elsif tb_clk_e = '0' then
+				tb_clk_e <= '1' after clk_period / 5;
+			end if;
 		end process;
 END Behaviour;

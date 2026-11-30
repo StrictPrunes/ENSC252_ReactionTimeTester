@@ -248,7 +248,6 @@ set_global_assignment -name VHDL_FILE source/SegDecoder.vhd
 set_global_assignment -name VHDL_FILE source/PreScale.vhd
 set_global_assignment -name VHDL_FILE source/Count4.vhd
 set_global_assignment -name VHDL_FILE source/BCDCount.vhd
-set_global_assignment -name VHDL_FILE source/reactionStart.vhd
 set_global_assignment -name VHDL_FILE source/projTop.vhd
 set_global_assignment -name VHDL_FILE source/getSpeed.vhd
 set_global_assignment -name VHDL_FILE source/plrStates.vhd

@@ -1,6 +1,6 @@
 -- File: getRandNum.vhd
 -- Group: 36
--- Authors: Gabriel Dryer
+-- Authors: Gabriel Dryer, Jeromey Gong, Joshua Po
 -- Purpose: Upcounter to latch a random number when enabled
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.

@@ -56,5 +56,5 @@ COMPONENT getKeyPress is
 		DUT : plrStates PORT MAP(tb_clock, tb_code, tb_keyOut, tb_digit, tb_hard, tb_soft, tb_state, tb_running, tb_curr, tb_p1, tb_p2);
 
 		tb_clock <= NOT tb_clock after clk_period / 2;
-		tb_key <= NOT tb_key after clk_period * 25000000;
+		tb_key <= NOT tb_key after clk_period * 100000000;
 END Behaviour;

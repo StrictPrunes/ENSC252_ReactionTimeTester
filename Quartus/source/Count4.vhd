@@ -26,7 +26,7 @@ BEGIN
 process (clock, l)
 begin
 	if rising_edge(clock) then
-		if l = '1' then
+		if l = '1' and clk_e = '1' then
 			tempQ <= unsigned(d);
 		elsif e = '1' AND clk_e = '1' then
 			tempQ <= tempQ + 1;
