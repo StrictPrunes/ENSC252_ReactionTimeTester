@@ -57,7 +57,7 @@ END COMPONENT;
 		--Simple assignment statement that inverts the clock ever clk_period/2 to create 
 		--a constant clock signal for our simulations
 		tb_clock <= NOT tb_clock after clk_period / 2;
-		tb_key <= NOT tb_key after clk_period * 3;
+		tb_key <= NOT tb_key after clk_period * 10000000;
 		
 
 END Behaviour;

@@ -27,12 +27,6 @@ COMPONENT plrStates IS --the component we would like to test
 		plr2 : out std_logic_vector(3 downto 0));
 	END COMPONENT;
 	
-COMPONENT getKeyPress is
-	PORT (clk : in std_logic;
-		key : in std_logic;
-		keyPress : out std_logic);
-	END COMPONENT;
-
 	--for clock generation
 	constant clk_hz : integer := 50e6; --f = 50 Mhz clock
 	constant clk_period : time := 1 sec / clk_hz; --1/f = T = 20 ns period
@@ -41,7 +35,6 @@ COMPONENT getKeyPress is
 	SIGNAL tb_code : std_logic_vector(2 downto 0) := "001";
 	SIGNAL tb_clock : std_logic := '1'; --DUT's clock input. Assign the clock a starting value for Modelsim
 	SIGNAL tb_key : std_logic := '0'; --KEY(0)
-	signal tb_keyOut : std_logic := '1';
 	SIGNAL tb_digit : std_logic_vector(3 downto 0) := "0000"; 
 	SIGNAL tb_hard : std_logic := '0';
 	SIGNAL tb_soft : std_logic := '0';
@@ -51,10 +44,16 @@ COMPONENT getKeyPress is
 	SIGNAL tb_p1, tb_p2 : std_logic_vector(3 downto 0);
 	
 	BEGIN
-	
-		u1: getKeyPress PORT MAP(tb_clock, tb_key, tb_keyOut);
-		DUT : plrStates PORT MAP(tb_clock, tb_code, tb_keyOut, tb_digit, tb_hard, tb_soft, tb_state, tb_running, tb_curr, tb_p1, tb_p2);
+
+		DUT : plrStates PORT MAP(tb_clock, tb_code, tb_key, tb_digit, tb_hard, tb_soft, tb_state, tb_running, tb_curr, tb_p1, tb_p2);
 
 		tb_clock <= NOT tb_clock after clk_period / 2;
-		tb_key <= NOT tb_key after clk_period * 100000000;
+		process(tb_key)
+		begin
+			if tb_key = '1' then
+				tb_key <= '0';
+			elsif tb_key = '0' then
+				tb_key <= '1' after clk_period / 5;
+			end if;
+		end process;
 END Behaviour;
