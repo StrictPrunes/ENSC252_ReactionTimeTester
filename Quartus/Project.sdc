@@ -1,4 +1,4 @@
-## Generated SDC file "Project.sdc"
+## Generated SDC file "Project.out.sdc"
 
 ## Copyright (C) 2025  Altera Corporation. All rights reserved.
 ## Your use of Altera Corporation's design tools, logic functions 
@@ -20,7 +20,7 @@
 ## PROGRAM "Quartus Prime"
 ## VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
 
-## DATE    "Mon Nov 30 04:11:13 2026"
+## DATE    "Sat Dec  5 05:20:04 2026"
 
 ##
 ## DEVICE  "5CSXFC6D6F31C6"
@@ -90,6 +90,8 @@ set_clock_uncertainty -fall_from [get_clocks {CLOCK_50}] -fall_to [get_clocks {C
 # Set False Path
 #**************************************************************
 
+set_false_path -from [get_ports {SW[0] SW[1] SW[9] SW[7] SW[8] KEY[0]}] 
+set_false_path -to [get_ports {HEX0[0] HEX0[1] HEX0[2] HEX0[3] HEX0[4] HEX0[5] HEX0[6] HEX1[0] HEX1[1] HEX1[2] HEX1[3] HEX1[4] HEX1[5] HEX1[6] HEX2[0] HEX2[1] HEX2[2] HEX2[3] HEX2[4] HEX2[5] HEX2[6] HEX3[0] HEX3[1] HEX3[2] HEX3[3] HEX3[4] HEX3[5] HEX3[6] HEX4[0] HEX4[1] HEX4[2] HEX4[3] HEX4[4] HEX4[5] HEX4[6] HEX5[0] HEX5[1] HEX5[2] HEX5[3] HEX5[4] HEX5[5] HEX5[6] LEDR[0] LEDR[1] LEDR[2] LEDR[3] LEDR[4] LEDR[5] LEDR[6] LEDR[7] LEDR[8] LEDR[9]}]
 
 
 #**************************************************************

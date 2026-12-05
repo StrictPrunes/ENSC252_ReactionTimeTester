@@ -64,7 +64,8 @@ PORT (clock : in std_logic;
 END COMPONENT;
 
 COMPONENT findWin IS
-PORT (e : in std_logic;
+PORT (clock : in std_logic;
+		e : in std_logic;
 		goal : in std_logic_vector(3 downto 0);
 		plrOut1 : in std_logic_vector(3 downto 0);
 		plrOut2 : in std_logic_vector(3 downto 0);
@@ -89,18 +90,41 @@ signal currentPlr : std_logic_vector(3 downto 0) := "1111";
 signal speed : std_logic_vector(1 downto 0) := "00";
 signal tempPlrOut, plrOut1, plrOut2, randNum, win: std_logic_vector(3 downto 0) := "0000";
 signal state : std_logic_vector(7 downto 0);
-signal keyPrev, keyCurrent, tempKey, keyPress: std_logic;
+signal keyPress: std_logic;
+signal ePrev, eNow : std_logic_vector(2 downto 0);
+signal softPrev, softNow, hardPrev, hardNow : std_logic;
 
 BEGIN
 
+process(CLOCK_50)
+begin
+if rising_edge(CLOCK_50) then
+	eNow <= SW(9 downto 7);
+	ePrev <= eNow;
+	softNow <= SW(0);
+	softPrev <= softNow;
+end if;
+end process;
+
+process(CLOCK_50, SW(1))
+begin
+    if SW(1) = '1' then
+        hardNow <= '1';
+        hardPrev <= '1';
+    elsif rising_edge(CLOCK_50) then
+        hardNow <= '0';
+        hardPrev <= hardNow;
+    end if;
+end process;
+
 u1: getKeyPress PORT MAP(CLOCK_50, KEY(0), keyPress);
-u2: getRandNum PORT MAP(state(0) OR SW(1), CLOCK_50, randNum);
-u3: getSpeed PORT MAP(CLOCK_50, state(0), SW(9 downto 7), keyPress, speed); --left 3 switches to select speed, key(0) to save selection
+u2: getRandNum PORT MAP(state(0) OR hardPrev, CLOCK_50, randNum);
+u3: getSpeed PORT MAP(CLOCK_50, state(0), ePrev, keyPress, speed); --left 3 switches to select speed, key(0) to save selection
 u4: PreScale PORT MAP(CLOCK_50, speed, clkE);
-u5: plrStates PORT MAP(CLOCK_50, SW(9 downto 7), keyPress, tempPlrOut, SW(1), SW(0), state, startTest, currentPlr, plrOut1, plrOut2); 
+u5: plrStates PORT MAP(CLOCK_50, ePrev, keyPress, tempPlrOut, hardPrev, softPrev, state, startTest, currentPlr, plrOut1, plrOut2); 
 --KEY(0) proceeds to next state, SW(1) hard reset, SW(0) soft reset, current state displayed on leds
 u6: BCDCount PORT MAP(startTest, not startTest, clkE, CLOCK_50, tempPlrOut);
-u7: findWin PORT MAP(state(7), randNum, plrOut1, plrOut2, win);
+u7: findWin PORT MAP(CLOCK_50, state(7), randNum, plrOut1, plrOut2, win);
 
 LEDR(7 downto 0) <= state;
 LEDR(9 downto 8) <= speed;
