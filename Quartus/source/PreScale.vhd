@@ -1,7 +1,7 @@
 -- File: PreScale.vhd
 -- Group: 36
 -- Authors: Gabriel Dryer; Jeromey Gong; Joshua Po
--- Purpose: Increments a 23 bit number by increments depening on speed and outputs the most significant bit to slow down the clock speed
+-- Purpose: Increments a 24 bit number by increments depening on speed and outputs a pulse on the rising edge of the MSB
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
 -- Adapted material: None

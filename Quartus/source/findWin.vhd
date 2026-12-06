@@ -1,7 +1,7 @@
 -- File: findWin.vhd
 -- Group: 36
 -- Authors: Gabriel Dryer, Jeromey Gong, Joshua Po
--- Purpose: computes the winner when in the 6th state of the fsm
+-- Purpose: computes the winner when in the 8th state of the fsm
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
 -- Adapted material: None

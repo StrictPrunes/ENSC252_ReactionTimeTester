@@ -4,7 +4,8 @@
 -- Purpose: Top level; instantiates source files, maps to board, and displays to hexes
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
--- Adapted material: None
+-- Adapted material: https://docs.altera.com/r/docs/683082/25.1/quartus-prime-pro-edition-user-guide/data-synchronization-register-chains
+--							Informed the two flip flop synchronizer used on the asynchonous inputs
 library ieee;
 use ieee.std_logic_1164.all;
 Use ieee.numeric_std.all;

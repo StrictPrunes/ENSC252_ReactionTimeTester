@@ -58,12 +58,20 @@ BEGIN
 					y <= S0;
 				end if;
 			WHEN S1 =>
-				y <= S2;
-				currPlr <= "0001";
-				running <= '1';
-				LED(1) <= '0';
-				LED(2) <= '1';
-
+				if softReset = '1' then
+					y <= S1;
+					currPlr <= "0001";
+					plr1 <= "1111";
+					running <= '0';
+					LED(7 downto 2) <= "000000";
+					LED(1) <= '1';
+				else
+					y <= S2;
+					currPlr <= "0001";
+					running <= '1';
+					LED(1) <= '0';
+					LED(2) <= '1';
+				end if;
 			WHEN S2 =>
 				if softReset = '1' then
 					y <= S1;
@@ -97,13 +105,21 @@ BEGIN
 					LED(4) <= '1';
 				end if;
 			WHEN S4 =>
-			
+				if softReset = '1' then
+					y <= S4;
+					currPlr <= "0010";
+					plr2 <= "1111";
+					running <= '0';
+					LED(3 downto 0) <= "0000";
+					LED(4) <= '1';
+					LED(7 downto 5) <= "000";
+				else
 					y <= S5;
 					currPlr <= "0010";
 					running <= '1';
 					LED(4 downto 0) <= "00000";
 					LED(5) <= '1';
-
+				end if;
 				
 			WHEN S5 =>
 				if softReset = '1' then

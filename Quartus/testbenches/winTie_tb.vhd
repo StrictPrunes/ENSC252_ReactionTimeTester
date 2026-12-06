@@ -15,11 +15,12 @@ END winTie_tb;
 ARCHITECTURE Behaviour of winTie_tb is
 
 COMPONENT findWin IS --the component we would like to test
-	PORT (   e : in std_logic;
-		   goal : in std_logic_vector(3 downto 0);
+PORT (clock : in std_logic;
+		e : in std_logic;
+		goal : in std_logic_vector(3 downto 0);
 		plrOut1 : in std_logic_vector(3 downto 0);
 		plrOut2 : in std_logic_vector(3 downto 0);
-		    win : out std_logic_vector(3 downto 0));
+		win : out std_logic_vector(3 downto 0));
 	END COMPONENT;
 
 COMPONENT BCDCount IS
@@ -47,7 +48,7 @@ END COMPONENT;
 	
 	BEGIN
 	
-		DUT : findWin PORT MAP(tb_e, tb_goal, tb_p1, tb_p2, tb_win);
+		DUT : findWin PORT MAP(tb_clock, tb_e, tb_goal, tb_p1, tb_p2, tb_win);
 		DUT_1 : BCDCount PORT Map(tb_e, '0', tb_clk_e, tb_clock, tb_tempOut);
 		
 		tb_clock <= NOT tb_clock after clk_period / 2;

@@ -4,7 +4,9 @@
 -- Purpose: gets a keypress on the main clock
 -- Responsibility: The named authors are responsible for this code
 -- and can explain its design, implementation, and verification.
--- Adapted material: None
+-- Adapted material: https://docs.altera.com/r/docs/683082/25.1/quartus-prime-pro-edition-user-guide/data-synchronization-register-chains
+--							Informed the two flip flop synchronizer used on the asynchonous inputs
+--							https://stem-lab-fpga.vercel.app/lab_2/debounce - informed the debouncing implementation
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
